@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <h1>🚘 Car Rental Dashboard</h1>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav-menu">
+    <button [class.active]="section === 'available'" (click)="goToSection('available')">Available Cars</button>
+    <button [class.active]="section === 'bookings'" (click)="goToSection('bookings')">My Bookings</button>
+  </nav>
+
+  <!-- Available Cars Section -->
+  <section *ngIf="section === 'available'" class="section available-cars">
+    <h2>Available Cars</h2>
+    <div class="cars-grid">
+      <div class="car-card" *ngFor="let car of cars">
+        <img [src]="car.img" [alt]="car.name">
+        <h3>{{ car.name }}</h3>
+        <p>{{ car.type }}</p>
+        <p class="price">₹{{ car.price }}/day</p>
+        <button (click)="bookCar(car)">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bookings Section -->
+  <section *ngIf="section === 'bookings'" class="section my-bookings">
+    <h2>My Bookings</h2>
+    <div *ngIf="bookedCars.length === 0" class="empty">
+      <p>No cars booked yet.</p>
+    </div>
+
+    <div class="cars-grid" *ngIf="bookedCars.length > 0">
+      <div class="car-card booked" *ngFor="let car of bookedCars">
+        <img [src]="car.img" [alt]="car.name">
+        <h3>{{ car.name }}</h3>
+        <p>{{ car.type }}</p>
+        <p class="price">₹{{ car.price }}/day</p>
+        <span class="badge">Booked</span>
+      </div>
+    </div>
+  </section>
+</div>

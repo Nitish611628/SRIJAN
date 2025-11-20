@@ -1,0 +1,168 @@
+/* Global Styles */
+.dashboard-container {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #ffffff);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #007bff;
+  color: white;
+  padding: 20px 40px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logout-btn {
+  background-color: #ff4b5c;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #e84118;
+}
+
+/* Navigation Menu */
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  background: #f7f9fc;
+  padding: 15px;
+  gap: 20px;
+  border-bottom: 2px solid #007bff;
+}
+
+.nav-menu button {
+  background: none;
+  border: 2px solid #007bff;
+  color: #007bff;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.nav-menu button:hover,
+.nav-menu button.active {
+  background: #007bff;
+  color: white;
+}
+
+/* Sections */
+.section {
+  padding: 40px;
+  text-align: center;
+}
+
+.section h2 {
+  color: #007bff;
+  margin-bottom: 30px;
+}
+
+/* Cars Grid */
+.cars-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.car-card {
+  background: white;
+  border-radius: 12px;
+  width: 260px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.car-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.car-card h3 {
+  color: #007bff;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.car-card p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.price {
+  font-weight: bold;
+  color: #28a745;
+}
+
+.car-card button {
+  margin-top: 10px;
+  padding: 8px 18px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.car-card button:hover {
+  background: #0056b3;
+}
+
+/* Booked Cars */
+.booked {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.8em;
+}
+
+/* Empty Booking */
+.empty {
+  text-align: center;
+  color: gray;
+  font-size: 1.1em;
+  margin-top: 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cars-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .dashboard-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
